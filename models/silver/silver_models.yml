@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_enrollment_metrics
+    description: "Reusable enrollment metrics derived from cleaned staging data."
+
+    columns:
+      - name: enrollment_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: net_course_fee
+        data_tests:
+          - not_null
+
+      - name: is_completed
+        data_tests:
+          - not_null
+
+      - name: engagement_level
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['HIGH', 'MEDIUM', 'LOW']
