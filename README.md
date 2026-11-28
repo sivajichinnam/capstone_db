@@ -441,7 +441,7 @@ ORDER BY table_name;
 | Repeat-run row counts unchanged | Verified after Batch 03 |
 | No-new-file dbt skip branch | Verified in workflow task screenshot |
 | 2-minute scheduled execution | Verified: By scheduler, Success, 1m 35s |
-| Git remote and repository integration | Not confirmed |
+| Git remote and repository integration | Confirmed — connected and pushed to GitHub |
 
 ---
 
