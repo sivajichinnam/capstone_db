@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_course_enrollments
+    columns:
+      - name: enrollment_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: student_id
+        data_tests:
+          - not_null
+
+      - name: course_id
+        data_tests:
+          - not_null
+
+      - name: net_course_fee
+        data_tests:
+          - not_null
+
+      - name: updated_at
+        data_tests:
+          - not_null

@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Raw course enrollment data ingested using Databricks PySpark."
+    database: capstone_practice
+    schema: bronze
+
+    tables:
+      - name: course_enrollments_bronze
+        description: "Raw enrollment records from initial and incremental CSV batches."
+
+  - name: silver
+    description: "Cleaned and validated course enrollment data maintained using Delta MERGE."
+    database: capstone_practice
+    schema: silver
+
+    tables:
+      - name: course_enrollments_silver
+        description: "Latest valid enrollment records used for analytics."
