@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: dim_courses
+    description: "Course dimension: one row per course_id with course name, category, and standard course fee."
+    columns:
+      - name: course_id
+        description: "Business key of the course; joins to fact_enrollments.course_id."
+      - name: course_name
+        description: "Display name of the course (uppercased and trimmed in Silver)."
+      - name: category
+        description: "Course category such as DATA, CLOUD, PROGRAMMING."
+      - name: course_fee
+        description: "Standard gross fee for the course."
+
+  - name: dim_date
+    description: "Date dimension derived from enrollment dates; one row per distinct enrollment date (date_key)."
+    columns:
+      - name: date_key
+        description: "Enrollment date; joins to fact_enrollments.date_key."
+      - name: year
+        description: "Calendar year of date_key."
+      - name: quarter
+        description: "Calendar quarter (1-4) of date_key."
+      - name: month
+        description: "Calendar month (1-12) of date_key."
+      - name: month_name
+        description: "Full month name of date_key."
+      - name: day
+        description: "Day of month of date_key."
+      - name: day_of_week
+        description: "Day of week (1-7) of date_key."
+      - name: day_name
+        description: "Weekday name of date_key."
+
+  - name: dim_students
+    description: "Student dimension with enrollment activity summary per student_id."
+    columns:
+      - name: student_id
+        description: "Business key of the student; joins to fact_enrollments.student_id."
+      - name: student_name
+        description: "Student display name (uppercased, trimmed). Direct PII - see GOVERNANCE.md."
+      - name: total_enrollments
+        description: "Distinct enrollment count for the student."
+      - name: total_courses
+        description: "Distinct course count for the student."
+      - name: first_enrollment_date
+        description: "Earliest enrollment date for the student."
+      - name: latest_enrollment_date
+        description: "Most recent enrollment date for the student."
+
+  - name: fact_enrollments
+    description: "Enrollment fact: one row per current Silver enrollment with monetary, progress, and status measures."
+    columns:
+      - name: enrollment_id
+        description: "Primary business key of an enrollment; one row per enrollment."
+      - name: student_id
+        description: "FK to dim_students.student_id."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_students')
+                field: student_id
+      - name: course_id
+        description: "FK to dim_courses.course_id."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_courses')
+                field: course_id
+      - name: date_key
+        description: "FK to dim_date.date_key (enrollment date)."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: course_fee
+        description: "Gross course fee before discount."
+      - name: discount
+        description: "Discount applied to the enrollment."
+      - name: net_course_fee
+        description: "Net fee = course_fee - discount."
+      - name: progress_percentage
+        description: "Course completion progress, 0-100."
+      - name: learning_minutes
+        description: "Total learning time in minutes."
+      - name: lessons_completed
+        description: "Count of completed lessons."
+      - name: enrollment_status
+        description: "Current enrollment status (ACTIVE, COMPLETED, DROPPED)."
+      - name: is_completed
+        description: "1 when progress_percentage = 100, else 0."
+      - name: engagement_level
+        description: "HIGH (>=75%), MEDIUM (40-74%), LOW (<40%) based on progress_percentage."
+      - name: updated_at
+        description: "Last change timestamp; drives SCD2 change detection in enrollment_snapshot."
+
+  - name: mart_enrollment_summary
+    description: "Single-row KPI mart: totals, revenue, discounts, progress averages, and completion rate across all enrollments."
+    columns:
+      - name: total_enrollments
+        description: "Count of all current enrollments."
+      - name: total_students
+        description: "Count of distinct students."
+      - name: total_courses
+        description: "Count of distinct courses."
+      - name: gross_course_fees
+        description: "SUM(course_fee) across all enrollments."
+      - name: total_discounts
+        description: "SUM(discount) across all enrollments."
+      - name: total_net_course_fees
+        description: "SUM(net_course_fee) across all enrollments."
+      - name: avg_progress
+        description: "Average progress_percentage, rounded to 2 decimals."
+      - name: completion_rate_percentage
+        description: "Share of enrollments with progress_percentage = 100, rounded to 2 decimals."
+
+  - name: mart_course_performance
+    description: "Per-course performance mart: enrollments, revenue, discounts, and completion counts by course."
+    columns:
+      - name: course_id
+        description: "Business key of the course; joins to dim_courses."
+      - name: total_enrollments
+        description: "Count of enrollments for the course."
+      - name: gross_course_fees
+        description: "SUM(course_fee) for the course."
+      - name: total_discounts
+        description: "SUM(discount) for the course."
+      - name: total_net_course_fees
+        description: "SUM(net_course_fee) for the course."
+      - name: completed_enrollments
+        description: "Count of fully completed enrollments for the course."

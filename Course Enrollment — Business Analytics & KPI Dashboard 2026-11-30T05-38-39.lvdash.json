@@ -1,0 +1,2637 @@
+{
+  "datasets": [
+    {
+      "name": "gold_kpi_summary",
+      "displayName": "Enrollment Summary KPIs (Gold)",
+      "queryLines": [
+        "SELECT\n",
+        "  *,\n",
+        "  '₹'\n",
+        "    || regexp_replace(\n",
+        "      regexp_replace(CAST(gross_course_fees AS STRING), '([0-9])([0-9]{3})$', '$1,$2'),\n",
+        "      '([0-9])([0-9]{2},[0-9]{3})$',\n",
+        "      '$1,$2'\n",
+        "    ) AS gross_fees_inr,\n",
+        "  '₹'\n",
+        "    || regexp_replace(\n",
+        "      regexp_replace(CAST(total_discounts AS STRING), '([0-9])([0-9]{3})$', '$1,$2'),\n",
+        "      '([0-9])([0-9]{2},[0-9]{3})$',\n",
+        "      '$1,$2'\n",
+        "    ) AS total_discounts_inr,\n",
+        "  '₹'\n",
+        "    || regexp_replace(\n",
+        "      regexp_replace(CAST(net_course_fees AS STRING), '([0-9])([0-9]{3})$', '$1,$2'),\n",
+        "      '([0-9])([0-9]{2},[0-9]{3})$',\n",
+        "      '$1,$2'\n",
+        "    ) AS net_fees_inr,\n",
+        "  '₹'\n",
+        "    || regexp_replace(\n",
+        "      regexp_replace(CAST(total_learning_minutes AS STRING), '([0-9])([0-9]{3})$', '$1,$2'),\n",
+        "      '([0-9])([0-9]{2},[0-9]{3})$',\n",
+        "      '$1,$2'\n",
+        "    ) AS total_learning_minutes_inr\n",
+        "FROM\n",
+        "  kpi_enrollment_summary"
+      ],
+      "catalog": "capstone_practice",
+      "schema": "gold"
+    },
+    {
+      "name": "gold_category_perf",
+      "displayName": "Category Performance (Gold)",
+      "queryLines": [
+        "SELECT\n",
+        "  *\n",
+        "FROM\n",
+        "  kpi_category_performance"
+      ],
+      "catalog": "capstone_practice",
+      "schema": "gold"
+    },
+    {
+      "name": "gold_batch_growth",
+      "displayName": "Batch Growth (Gold)",
+      "queryLines": [
+        "SELECT\n",
+        "  *\n",
+        "FROM\n",
+        "  kpi_batch_growth"
+      ],
+      "catalog": "capstone_practice",
+      "schema": "gold"
+    },
+    {
+      "name": "gold_course_perf",
+      "displayName": "Course Performance (Gold)",
+      "queryLines": [
+        "SELECT\n",
+        "  *\n",
+        "FROM\n",
+        "  kpi_course_performance"
+      ],
+      "catalog": "capstone_practice",
+      "schema": "gold"
+    },
+    {
+      "name": "gold_enroll_status",
+      "displayName": "Enrollment Status (Gold)",
+      "queryLines": [
+        "SELECT\n",
+        "  *\n",
+        "FROM\n",
+        "  kpi_enrollment_status"
+      ],
+      "catalog": "capstone_practice",
+      "schema": "gold"
+    },
+    {
+      "name": "gold_snapshot_changes",
+      "displayName": "Snapshot Changes (Gold)",
+      "queryLines": [
+        "SELECT\n",
+        "  *\n",
+        "FROM\n",
+        "  kpi_snapshot_changes"
+      ],
+      "catalog": "capstone_practice",
+      "schema": "gold"
+    },
+    {
+      "name": "gold_batch_status",
+      "displayName": "Batch Status (Gold)",
+      "queryLines": [
+        "SELECT\n",
+        "  *\n",
+        "FROM\n",
+        "  kpi_batch_status"
+      ],
+      "catalog": "capstone_practice",
+      "schema": "gold"
+    },
+    {
+      "name": "gold_learn_engagement",
+      "displayName": "Learning Engagement (Gold)",
+      "queryLines": [
+        "SELECT\n",
+        "  *\n",
+        "FROM\n",
+        "  kpi_learning_engagement"
+      ],
+      "catalog": "capstone_practice",
+      "schema": "gold"
+    },
+    {
+      "name": "gold_data_recon",
+      "displayName": "Data Reconciliation (Gold)",
+      "queryLines": [
+        "SELECT\n",
+        "  *\n",
+        "FROM\n",
+        "  kpi_data_reconciliation"
+      ],
+      "catalog": "capstone_practice",
+      "schema": "gold"
+    },
+    {
+      "name": "gold_recon_metrics",
+      "displayName": "Reconciliation Metrics (Gold)",
+      "queryLines": [
+        "SELECT\n",
+        "  'Bronze rows ingested' AS metric,\n",
+        "  CAST(bronze_rows AS STRING) AS metric_value\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Silver rows (current)',\n",
+        "  CAST(silver_rows AS STRING)\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Silver distinct enrollment IDs',\n",
+        "  CAST(silver_ids AS STRING)\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Rejected rows (quality rules)',\n",
+        "  CAST(rejected_rows AS STRING)\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Snapshot versions — total',\n",
+        "  CAST(snapshot_total AS STRING)\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Snapshot versions — current (active)',\n",
+        "  CAST(snapshot_active AS STRING)\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Snapshot versions — historical (superseded)',\n",
+        "  CAST(snapshot_historical AS STRING)\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Gold rows',\n",
+        "  CAST(gold_rows AS STRING)\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Gold distinct enrollment IDs',\n",
+        "  CAST(gold_ids AS STRING)\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Gross course fees — Silver',\n",
+        "  '₹'\n",
+        "    || regexp_replace(\n",
+        "      regexp_replace(CAST(silver_fees AS STRING), '([0-9])([0-9]{3})$', '$1,$2'),\n",
+        "      '([0-9])([0-9]{2},[0-9]{3})$',\n",
+        "      '$1,$2'\n",
+        "    )\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Gross course fees — Gold',\n",
+        "  '₹'\n",
+        "    || regexp_replace(\n",
+        "      regexp_replace(CAST(gold_fees AS STRING), '([0-9])([0-9]{3})$', '$1,$2'),\n",
+        "      '([0-9])([0-9]{2},[0-9]{3})$',\n",
+        "      '$1,$2'\n",
+        "    )\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Discounts — Silver',\n",
+        "  '₹'\n",
+        "    || regexp_replace(\n",
+        "      regexp_replace(CAST(silver_disc AS STRING), '([0-9])([0-9]{3})$', '$1,$2'),\n",
+        "      '([0-9])([0-9]{2},[0-9]{3})$',\n",
+        "      '$1,$2'\n",
+        "    )\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Net fees — Silver',\n",
+        "  '₹'\n",
+        "    || regexp_replace(\n",
+        "      regexp_replace(CAST(silver_net AS STRING), '([0-9])([0-9]{3})$', '$1,$2'),\n",
+        "      '([0-9])([0-9]{2},[0-9]{3})$',\n",
+        "      '$1,$2'\n",
+        "    )\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Net fees — Gold',\n",
+        "  '₹'\n",
+        "    || regexp_replace(\n",
+        "      regexp_replace(CAST(gold_net AS STRING), '([0-9])([0-9]{3})$', '$1,$2'),\n",
+        "      '([0-9])([0-9]{2},[0-9]{3})$',\n",
+        "      '$1,$2'\n",
+        "    )\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Net fee formula violations',\n",
+        "  CAST(formula_violations AS STRING)\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'In Silver, not in Gold',\n",
+        "  CAST(in_silver_not_gold AS STRING)\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'In Gold, not in Silver',\n",
+        "  CAST(in_gold_not_silver AS STRING)\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Batches tracked',\n",
+        "  CAST(batches_tracked AS STRING)\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Batches complete',\n",
+        "  CAST(batches_complete AS STRING)\n",
+        "FROM\n",
+        "  kpi_data_reconciliation"
+      ],
+      "catalog": "capstone_practice",
+      "schema": "gold"
+    },
+    {
+      "name": "gold_recon_checks",
+      "displayName": "Reconciliation Checks (Gold)",
+      "queryLines": [
+        "SELECT\n",
+        "  'Row count check (Silver = Gold)' AS reconciliation_check,\n",
+        "  row_count_check AS status\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Financial totals (Silver = Gold)',\n",
+        "  financial_check\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Net fee formula (net = gross - discount)',\n",
+        "  net_fee_formula_check\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'ID alignment (Silver IDs = Gold IDs)',\n",
+        "  id_alignment_check\n",
+        "FROM\n",
+        "  kpi_data_reconciliation\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'Snapshot currency (active = Silver)',\n",
+        "  snapshot_currency_check\n",
+        "FROM\n",
+        "  kpi_data_reconciliation"
+      ],
+      "catalog": "capstone_practice",
+      "schema": "gold"
+    },
+    {
+      "name": "gold_snapshot_changes_long",
+      "displayName": "Snapshot Changes — New vs Updated (Gold)",
+      "queryLines": [
+        "SELECT\n",
+        "  snapshot_date,\n",
+        "  'New enrollments' AS change_type,\n",
+        "  new_enrollments AS enrollments\n",
+        "FROM\n",
+        "  kpi_snapshot_changes\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  snapshot_date,\n",
+        "  'Updated enrollments' AS change_type,\n",
+        "  updated_enrollments AS enrollments\n",
+        "FROM\n",
+        "  kpi_snapshot_changes"
+      ],
+      "catalog": "capstone_practice",
+      "schema": "gold"
+    }
+  ],
+  "pages": [
+    {
+      "name": "c3e321f4",
+      "displayName": "Course Enrollment — Business Analytics & KPI",
+      "layout": [
+        {
+          "widget": {
+            "name": "a_kpi_total_enrollments",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_kpi_summary",
+                  "fields": [
+                    {
+                      "name": "total_enrollments",
+                      "expression": "`total_enrollments`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total enrollments"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "total_enrollments",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "a_kpi_total_students",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_kpi_summary",
+                  "fields": [
+                    {
+                      "name": "total_students",
+                      "expression": "`total_students`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total students"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "total_students",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "a_kpi_total_courses",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_kpi_summary",
+                  "fields": [
+                    {
+                      "name": "total_courses",
+                      "expression": "`total_courses`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total courses"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "total_courses",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "a_kpi_gross_fees",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_kpi_summary",
+                  "fields": [
+                    {
+                      "name": "gross_fees_inr",
+                      "expression": "`gross_fees_inr`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Gross course fees"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "gross_fees_inr"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "a_kpi_total_discounts",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_kpi_summary",
+                  "fields": [
+                    {
+                      "name": "total_discounts_inr",
+                      "expression": "`total_discounts_inr`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total discounts"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "total_discounts_inr"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "a_kpi_net_fees",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_kpi_summary",
+                  "fields": [
+                    {
+                      "name": "net_fees_inr",
+                      "expression": "`net_fees_inr`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Net course fees"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "net_fees_inr"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 5,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "a_kpi_avg_progress",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_kpi_summary",
+                  "fields": [
+                    {
+                      "name": "avg_progress_pct",
+                      "expression": "`avg_progress_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Average progress"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg_progress_pct",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "formatTemplate": "{{ @formatted }}%"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 5,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "a_kpi_completion_rate",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_kpi_summary",
+                  "fields": [
+                    {
+                      "name": "completion_rate_pct",
+                      "expression": "`completion_rate_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Completion rate (status-based)"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "completion_rate_pct",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "formatTemplate": "{{ @formatted }}%"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 5,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "d_kpi_avg_minutes",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_kpi_summary",
+                  "fields": [
+                    {
+                      "name": "avg_learning_minutes",
+                      "expression": "`avg_learning_minutes`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Avg learning minutes"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg_learning_minutes",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 61,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "d_kpi_total_minutes",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_kpi_summary",
+                  "fields": [
+                    {
+                      "name": "total_learning_minutes",
+                      "expression": "`total_learning_minutes`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total learning minutes"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "total_learning_minutes",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 61,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "d_kpi_avg_lessons",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_kpi_summary",
+                  "fields": [
+                    {
+                      "name": "avg_lessons_completed",
+                      "expression": "`avg_lessons_completed`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Avg lessons completed"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg_lessons_completed",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 61,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "e_kpi_bronze_rows",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_data_recon",
+                  "fields": [
+                    {
+                      "name": "bronze_rows",
+                      "expression": "`bronze_rows`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Bronze rows"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "bronze_rows",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 68,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "e_kpi_silver_rows",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_data_recon",
+                  "fields": [
+                    {
+                      "name": "silver_rows",
+                      "expression": "`silver_rows`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Silver rows"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "silver_rows",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 68,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "e_kpi_snapshot_total",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_data_recon",
+                  "fields": [
+                    {
+                      "name": "snapshot_total",
+                      "expression": "`snapshot_total`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Snapshot versions (total)"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "snapshot_total",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 68,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "e_kpi_gold_rows",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_data_recon",
+                  "fields": [
+                    {
+                      "name": "gold_rows",
+                      "expression": "`gold_rows`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Gold rows"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "gold_rows",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 68,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "c_bar_net_fees_by_course",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_course_perf",
+                  "fields": [
+                    {
+                      "name": "net_course_fees",
+                      "expression": "`net_course_fees`"
+                    },
+                    {
+                      "name": "course_name",
+                      "expression": "`course_name`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Net course fees by course"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "net_course_fees",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 0,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "displayName": "Net course fees (₹)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "course_name",
+                  "displayName": "Course",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 31,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "a_header",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "## A · Executive Overview\n",
+                    "Current processed state — all figures are live query results from Gold KPI views (kpi_enrollment_summary)."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "a_caption",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "**Completion rate is status-based**: it counts enrollments with enrollment_status = 'COMPLETED'. The dbt progress-based metric (progress = 100%) is a different definition and is deliberately not mixed into this card — both are visible separately in Section C. All amounts are INR with Indian digit grouping, returned directly by the datasets."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "b_header",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "## B · Initial vs Incremental Analysis\n",
+                    "Batch 01 (initial load), Batch 02 (first incremental load) and the latest processed state, reconstructed from snapshot history (kpi_batch_growth)."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "b_caption",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "The new-versus-updated chart shows enrollment changes grouped by snapshot data-validity date, not necessarily the actual pipeline execution date or batch identifier. Historical stages represent fixed as-of comparisons, while Current dynamically reflects the latest processed state. The Current growth figure represents cumulative growth since the fixed Batch 02 baseline, not growth from the latest batch alone. Other stage-to-stage differences should retain their own correctly labeled comparison periods."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 22,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "c_header",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "## C · Course Performance\n",
+                    "Per-course KPIs from kpi_course_performance; net fees by category from kpi_category_performance. Use the filters to focus on specific courses or categories."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 27,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "c_caption",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "The UNKNOWN category identifies enrollments whose course categories are not mapped in the analytical dimension. Review the live category and course tables to identify affected courses. Course completion rates and performance rankings may change after incremental processing; always refer to the live charts and tables for current results."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 47,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "d_header",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "## D · Engagement & Completion\n",
+                    "Enrollment status mix (kpi_enrollment_status) and learning engagement buckets (kpi_learning_engagement)."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 49,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "d_caption",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "Compare average progress, learning minutes, and enrollment counts across LOW, MEDIUM, and HIGH engagement groups. LOW engagement may identify learners who require additional support. Differences in progress and learning time are useful analytical signals but do not, by themselves, prove learning efficiency or causation. Refer to the live charts for current values."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 64,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "e_header",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "## E · Data Quality & Pipeline Reconciliation\n",
+                    "Row counts across Bronze → Silver → Snapshot → Gold (kpi_data_reconciliation), ingestion batch freshness (kpi_batch_status), and labeled dbt test evidence."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 66,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "e_dbt_evidence",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "### dbt tests: 20/20 PASS\n",
+                    "**12.37s** · completed 2026-11-30\n",
+                    "\n",
+                    "**Evidence** from the completed test run (job run 478819295198744, Course_Enrollment_dbt_Test_Evidence). This is **not** a live test execution."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 77,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "e_caption",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "Snapshot versions consist of current records and superseded historical versions. The live counters and reconciliation table display the latest verified counts across Bronze, Silver, Snapshot, and Gold. Bronze retains ingested source records, Silver contains validated current enrollments, and Gold provides analytical results. The batch-status table displays batches tracked by the automated file-control process."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 81,
+            "width": 12,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "b_bar_enrollments_by_stage",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_batch_growth",
+                  "fields": [
+                    {
+                      "name": "stage",
+                      "expression": "`stage`"
+                    },
+                    {
+                      "name": "sum(enrollments)",
+                      "expression": "SUM(`enrollments`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Enrollments by stage"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "stage",
+                  "displayName": "stage",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(enrollments)",
+                  "displayName": "Total enrollments",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "stage",
+                  "displayName": "stage",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "b_bar_net_fees_by_stage",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_batch_growth",
+                  "fields": [
+                    {
+                      "name": "stage",
+                      "expression": "`stage`"
+                    },
+                    {
+                      "name": "sum(net_course_fees)",
+                      "expression": "SUM(`net_course_fees`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Net course fees by stage"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "stage",
+                  "displayName": "stage",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(net_course_fees)",
+                  "displayName": "Net course fees (₹)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "stage",
+                  "displayName": "stage",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 12,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "b_bar_progress_by_stage",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_batch_growth",
+                  "fields": [
+                    {
+                      "name": "stage",
+                      "expression": "`stage`"
+                    },
+                    {
+                      "name": "sum(avg_progress_pct)",
+                      "expression": "SUM(`avg_progress_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Average progress by stage"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "stage",
+                  "displayName": "stage",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(avg_progress_pct)",
+                  "displayName": "Avg progress (%)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "stage",
+                  "displayName": "stage",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "b_bar_minutes_by_stage",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_batch_growth",
+                  "fields": [
+                    {
+                      "name": "stage",
+                      "expression": "`stage`"
+                    },
+                    {
+                      "name": "sum(avg_learning_minutes)",
+                      "expression": "SUM(`avg_learning_minutes`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Average learning minutes by stage"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "stage",
+                  "displayName": "stage",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(avg_learning_minutes)",
+                  "displayName": "Avg learning minutes",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "stage",
+                  "displayName": "stage",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 17,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "b_bar_snapshot_changes",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_snapshot_changes_long",
+                  "fields": [
+                    {
+                      "name": "change_type",
+                      "expression": "`change_type`"
+                    },
+                    {
+                      "name": "snapshot_date",
+                      "expression": "`snapshot_date`"
+                    },
+                    {
+                      "name": "sum(enrollments)",
+                      "expression": "SUM(`enrollments`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "New vs updated enrollments per snapshot run"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "snapshot_date",
+                  "displayName": "snapshot_date",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(enrollments)",
+                  "displayName": "Enrollments",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "change_type",
+                  "displayName": "change_type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 22,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "c_bar_enrollments_by_course",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_course_perf",
+                  "fields": [
+                    {
+                      "name": "course_name",
+                      "expression": "`course_name`"
+                    },
+                    {
+                      "name": "sum(enrollments)",
+                      "expression": "SUM(`enrollments`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Enrollments by course"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "course_name",
+                  "displayName": "course_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(enrollments)",
+                  "displayName": "Enrollments",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "course_name",
+                  "displayName": "course_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 31,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "c_bar_progress_by_course",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_course_perf",
+                  "fields": [
+                    {
+                      "name": "course_name",
+                      "expression": "`course_name`"
+                    },
+                    {
+                      "name": "sum(avg_progress_pct)",
+                      "expression": "SUM(`avg_progress_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Average progress by course"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "course_name",
+                  "displayName": "course_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(avg_progress_pct)",
+                  "displayName": "Avg progress (%)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "course_name",
+                  "displayName": "course_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 36,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "c_bar_discounts_by_course",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_course_perf",
+                  "fields": [
+                    {
+                      "name": "course_name",
+                      "expression": "`course_name`"
+                    },
+                    {
+                      "name": "sum(total_discounts)",
+                      "expression": "SUM(`total_discounts`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Discounts by course"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "course_name",
+                  "displayName": "course_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_discounts)",
+                  "displayName": "Total discounts (₹)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "course_name",
+                  "displayName": "course_name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 36,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "c_bar_net_fees_by_category",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_category_perf",
+                  "fields": [
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    },
+                    {
+                      "name": "sum(net_course_fees)",
+                      "expression": "SUM(`net_course_fees`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Net fees by category"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "category",
+                  "displayName": "category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(net_course_fees)",
+                  "displayName": "Net course fees (₹)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "category",
+                  "displayName": "category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 41,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "d_pie_status",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_enroll_status",
+                  "fields": [
+                    {
+                      "name": "sum(enrollments)",
+                      "expression": "SUM(`enrollments`)"
+                    },
+                    {
+                      "name": "enrollment_status",
+                      "expression": "`enrollment_status`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Enrollment status mix"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(enrollments)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Enrollments"
+                },
+                "color": {
+                  "fieldName": "enrollment_status",
+                  "displayName": "enrollment_status",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 51,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "d_bar_engagement",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_learn_engagement",
+                  "fields": [
+                    {
+                      "name": "engagement_level",
+                      "expression": "`engagement_level`"
+                    },
+                    {
+                      "name": "sum(enrollments)",
+                      "expression": "SUM(`enrollments`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Enrollments by engagement level"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "engagement_level",
+                  "displayName": "engagement_level",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(enrollments)",
+                  "displayName": "Enrollments",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "engagement_level",
+                  "displayName": "engagement_level",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 51,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "d_bar_progress_by_engagement",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_learn_engagement",
+                  "fields": [
+                    {
+                      "name": "engagement_level",
+                      "expression": "`engagement_level`"
+                    },
+                    {
+                      "name": "sum(avg_progress_pct)",
+                      "expression": "SUM(`avg_progress_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Average progress by engagement level"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "engagement_level",
+                  "displayName": "engagement_level",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(avg_progress_pct)",
+                  "displayName": "Avg progress (%)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "engagement_level",
+                  "displayName": "engagement_level",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 56,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "d_bar_minutes_by_engagement",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_learn_engagement",
+                  "fields": [
+                    {
+                      "name": "engagement_level",
+                      "expression": "`engagement_level`"
+                    },
+                    {
+                      "name": "sum(avg_learning_minutes)",
+                      "expression": "SUM(`avg_learning_minutes`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Average learning minutes by engagement level"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "engagement_level",
+                  "displayName": "engagement_level",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(avg_learning_minutes)",
+                  "displayName": "Avg learning minutes",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "engagement_level",
+                  "displayName": "engagement_level",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 56,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "c_table_completion",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_course_perf",
+                  "fields": [
+                    {
+                      "name": "course_name",
+                      "expression": "`course_name`"
+                    },
+                    {
+                      "name": "enrollments",
+                      "expression": "`enrollments`"
+                    },
+                    {
+                      "name": "completed_enrollments",
+                      "expression": "`completed_enrollments`"
+                    },
+                    {
+                      "name": "dropped_enrollments",
+                      "expression": "`dropped_enrollments`"
+                    },
+                    {
+                      "name": "completion_rate_pct",
+                      "expression": "`completion_rate_pct`"
+                    },
+                    {
+                      "name": "progress_completed_enrollments",
+                      "expression": "`progress_completed_enrollments`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": {
+                  "value": "Course completion performance",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "course_name"
+                  },
+                  {
+                    "fieldName": "enrollments"
+                  },
+                  {
+                    "fieldName": "completed_enrollments"
+                  },
+                  {
+                    "fieldName": "dropped_enrollments"
+                  },
+                  {
+                    "fieldName": "completion_rate_pct"
+                  },
+                  {
+                    "fieldName": "progress_completed_enrollments"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 41,
+            "width": 8,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "e_table_checks",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_recon_checks",
+                  "fields": [
+                    {
+                      "name": "reconciliation_check",
+                      "expression": "`reconciliation_check`"
+                    },
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Reconciliation checks"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "reconciliation_check"
+                  },
+                  {
+                    "fieldName": "status"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 71,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "e_table_metrics",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_recon_metrics",
+                  "fields": [
+                    {
+                      "name": "metric",
+                      "expression": "`metric`"
+                    },
+                    {
+                      "name": "metric_value",
+                      "expression": "`metric_value`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Key reconciliation numbers"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "metric"
+                  },
+                  {
+                    "fieldName": "metric_value"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 71,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "e_table_batches",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_batch_status",
+                  "fields": [
+                    {
+                      "name": "batch_id",
+                      "expression": "`batch_id`"
+                    },
+                    {
+                      "name": "source_file",
+                      "expression": "`source_file`"
+                    },
+                    {
+                      "name": "row_count",
+                      "expression": "`row_count`"
+                    },
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    },
+                    {
+                      "name": "completed_at",
+                      "expression": "`completed_at`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Ingestion batch status"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "batch_id"
+                  },
+                  {
+                    "fieldName": "source_file"
+                  },
+                  {
+                    "fieldName": "row_count"
+                  },
+                  {
+                    "fieldName": "status"
+                  },
+                  {
+                    "fieldName": "completed_at"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 77,
+            "width": 8,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "c_filter_course",
+            "queries": [
+              {
+                "name": "dashboards/01f1ec8058881da296802fe186c294a8/datasets/01f1ec84883b13e583a05c98582990e7_course_name",
+                "query": {
+                  "datasetName": "gold_course_perf",
+                  "fields": [
+                    {
+                      "name": "course_name",
+                      "expression": "`course_name`"
+                    },
+                    {
+                      "name": "course_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Filter: course"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "course_name",
+                    "queryName": "dashboards/01f1ec8058881da296802fe186c294a8/datasets/01f1ec84883b13e583a05c98582990e7_course_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 29,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "c_filter_category",
+            "queries": [
+              {
+                "name": "dashboards/01f1ec8058881da296802fe186c294a8/datasets/01f1ec8487b718a996fbe9a8482be950_category",
+                "query": {
+                  "datasetName": "gold_category_perf",
+                  "fields": [
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    },
+                    {
+                      "name": "category_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Filter: category"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "category",
+                    "queryName": "dashboards/01f1ec8058881da296802fe186c294a8/datasets/01f1ec8487b718a996fbe9a8482be950_category"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 29,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "d_filter_status",
+            "queries": [
+              {
+                "name": "dashboards/01f1ec8058881da296802fe186c294a8/datasets/01f1ec848876129c833cd477450596f4_enrollment_status",
+                "query": {
+                  "datasetName": "gold_enroll_status",
+                  "fields": [
+                    {
+                      "name": "enrollment_status",
+                      "expression": "`enrollment_status`"
+                    },
+                    {
+                      "name": "enrollment_status_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Filter: enrollment status"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "enrollment_status",
+                    "queryName": "dashboards/01f1ec8058881da296802fe186c294a8/datasets/01f1ec848876129c833cd477450596f4_enrollment_status"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 51,
+            "width": 4,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

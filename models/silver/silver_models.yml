@@ -6,19 +6,23 @@ models:
 
     columns:
       - name: enrollment_id
+        description: "Primary business key of an enrollment."
         data_tests:
           - unique
           - not_null
 
       - name: net_course_fee
+        description: "Net fee = course_fee - discount."
         data_tests:
           - not_null
 
       - name: is_completed
+        description: "1 when progress_percentage = 100, else 0."
         data_tests:
           - not_null
 
       - name: engagement_level
+        description: "HIGH (>=75%), MEDIUM (40-74%), LOW (<40%) based on progress_percentage."
         data_tests:
           - not_null
           - accepted_values:

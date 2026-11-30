@@ -2,24 +2,53 @@ version: 2
 
 models:
   - name: stg_course_enrollments
+    description: "Staging view over the curated Silver enrollment table; adds no transformations, providing a stable dbt-facing contract for downstream models."
     columns:
       - name: enrollment_id
+        description: "Primary business key of an enrollment."
         data_tests:
           - not_null
           - unique
 
       - name: student_id
+        description: "Business key of the enrolled student. PII-adjacent - see GOVERNANCE.md."
         data_tests:
           - not_null
 
       - name: course_id
+        description: "Business key of the course."
         data_tests:
           - not_null
 
       - name: net_course_fee
+        description: "Net fee = course_fee - discount."
         data_tests:
           - not_null
 
+      - name: course_name
+        description: "Course display name (uppercased and trimmed in Silver)."
+      - name: category
+        description: "Course category such as DATA, CLOUD, PROGRAMMING."
+      - name: enrollment_date
+        description: "Date the enrollment was created."
+      - name: course_fee
+        description: "Gross course fee before discount."
+      - name: discount
+        description: "Discount applied to the enrollment."
+      - name: progress_percentage
+        description: "Course completion progress, 0-100."
+      - name: enrollment_status
+        description: "Current enrollment status of the enrollment."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['ACTIVE', 'COMPLETED', 'DROPPED']
+      - name: learning_minutes
+        description: "Total learning time in minutes."
+      - name: lessons_completed
+        description: "Count of completed lessons."
+
       - name: updated_at
+        description: "Last change timestamp; drives SCD2 change detection in enrollment_snapshot."
         data_tests:
           - not_null
